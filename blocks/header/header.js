@@ -108,10 +108,9 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment
-  const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
+  // Always use inline nav for demo - skip fragment loading
+  console.log('Header block decorating...');
+  const fragment = null;
 
   // decorate nav DOM
   block.textContent = '';
@@ -144,6 +143,12 @@ export default async function decorate(block) {
     tools.innerHTML = `
       <ul>
         <li><a href="#search" title="Search"><span class="icon"><img src="/icons/search.svg" alt="Search"></span></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">IG</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener" title="TikTok">TT</a></li>
+        <li><a href="https://www.snapchat.com/" target="_blank" rel="noopener" title="Snapchat">SC</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook">FB</a></li>
+        <li><a href="https://www.twitter.com/" target="_blank" rel="noopener" title="Twitter">X</a></li>
+        <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube">YT</a></li>
       </ul>`;
 
     nav.append(brand, sections, tools);
