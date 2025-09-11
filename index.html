@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/scripts/aem.js" type="module"></script>
+  <script src="/scripts/scripts.js" type="module"></script>
+  <link rel="stylesheet" href="/styles/styles.css">
+  <title>LeapPoint EDS - AI-Powered Content Revolution</title>
+  <meta name="description" content="Transform your content strategy with LeapPoint's AI-powered Enterprise Document Solutions. Streamline workflows, enhance productivity, and deliver exceptional digital experiences.">
+  <style>
+    .hero-carousel {
+      background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+      color: white;
+      min-height: 70vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-carousel .hero-slide {
+      display: flex;
+      align-items: center;
+      min-height: 70vh;
+      padding: 2rem;
+    }
+    .hero-carousel .hero-content {
+      max-width: 600px;
+      z-index: 2;
+    }
+    .hero-carousel .hero-eyebrow {
+      color: #ff6b35;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .hero-carousel h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero-carousel .hero-image {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      opacity: 0.3;
+    }
+    .hero-carousel .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .section-dark {
+      background: #1a1a1a;
+      color: white;
+    }
+    .section-trending {
+      background: #000;
+      color: white;
+    }
+    .trending-label {
+      color: #ff6b35;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    .media-card {
+      background: #2a2a2a;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .media-card:hover {
+      transform: translateY(-4px);
+    }
+    .media-card .card-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    .media-card .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .media-card .card-content {
+      padding: 1.5rem;
+    }
+    .media-card .card-eyebrow {
+      color: #ff6b35;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .media-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+    .button-cta {
+      background: #ff6b35;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    .button-cta:hover {
+      background: #e55a2b;
+      transform: translateY(-2px);
+    }
+    
+    /* FAQ Accordion Styles */
+    .faq-accordion {
+      background: #1a1a1a;
+      color: white;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-accordion h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #ff6b35;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .accordion-item {
+      border-bottom: 1px solid #333;
+      margin-bottom: 0;
+    }
+    .accordion-header {
+      background: #2a2a2a;
+      border: none;
+      color: white;
+      cursor: pointer;
+      padding: 1.5rem;
+      text-align: left;
+      outline: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease;
+    }
+    .accordion-header:hover {
+      background: #333;
+    }
+    .accordion-header.active {
+      background: #ff6b35;
+      color: white;
+    }
+    .accordion-icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+    .accordion-header.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      background: #222;
+    }
+    .accordion-content.active {
+      max-height: 200px;
+    }
+    .accordion-content-inner {
+      padding: 1.5rem;
+      color: #ccc;
+      line-height: 1.6;
+    }
+    
+    /* Footer Styles */
+    .site-footer {
+      background: #000;
+      color: white;
+      padding: 3rem 0 2rem;
+      border-top: 1px solid #333;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-section h3 {
+      color: #ff6b35;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-section li {
+      margin-bottom: 0.5rem;
+    }
+    .footer-section a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-section a:hover {
+      color: #ff6b35;
+    }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 1.5rem;
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .social-link {
+      background: #333;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    .social-link:hover {
+      background: #ff6b35;
+    }
+  </style>
+</head>
+
+<body>
+  <header></header>
+  <main data-aue-resource="/" data-aue-type="page" data-aue-label="Home Page">
+    <!-- Hero Carousel Section -->
+    <div class="section-dark">
+      <div class="hero-carousel" data-aue-resource="/index" data-aue-type="component" data-aue-label="Hero">
+        <div class="hero-slide">
+          <div class="hero-content">
+            <div class="hero-eyebrow" data-aue-prop="eyebrow" data-aue-type="text">AI Revolution</div>
+            <h1 data-aue-prop="headline" data-aue-type="text">Transform Your Content with Next-Gen AI</h1>
+            <p data-aue-prop="subhead" data-aue-type="text">LeapPoint EDS combines the power of Adobe Experience Manager with cutting-edge AI to revolutionize how you create, manage, and optimize content.</p>
+            <p>
+              <a href="#features" class="button-cta" data-aue-prop="primaryCtaLink" data-aue-type="link">
+                <span data-aue-prop="primaryCtaText" data-aue-type="text">Explore Features</span>
+              </a>
+            </p>
+          </div>
+          <div class="hero-image">
+            <picture>
+              <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="AI-powered content creation dashboard" data-aue-prop="heroImage" data-aue-type="media">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending Features Section -->
+    <div class="section-trending" id="features">
+      <div class="section">
+        <div class="trending-label">Trending</div>
+        <div class="cards">
+          <div>
+            <div class="media-card">
+              <div class="card-image">
+                <picture>
+                  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="AI content assistant">
+                </picture>
+              </div>
+              <div class="card-content">
+                <div class="card-eyebrow">AI Assistant</div>
+                <h3>Automatically generate alt text, SEO metadata, and FAQ sections</h3>
+                <p>Our AI analyzes your content and provides intelligent enhancements to improve accessibility and search visibility.</p>
+                <a href="/ai-assistant" class="button-cta">Learn More</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="media-card">
+              <div class="card-image">
+                <picture>
+                  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Lightning fast performance">
+                </picture>
+              </div>
+              <div class="card-content">
+                <div class="card-eyebrow">Performance</div>
+                <h3>Lightning-fast Edge Delivery Services for instant content loading</h3>
+                <p>Built on Adobe's EDS for blazing-fast performance. Your content loads instantly across all devices.</p>
+                <a href="/performance" class="button-cta">See Speed</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="media-card">
+              <div class="card-image">
+                <picture>
+                  <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Universal editor interface">
+                </picture>
+              </div>
+              <div class="card-content">
+                <div class="card-eyebrow">Universal Editor</div>
+                <h3>Edit content directly in context with Adobe's Universal Editor</h3>
+                <p>No complex interfaces - just point, click, and edit your content exactly where it appears.</p>
+                <a href="/editor" class="button-cta">Try Editor</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exclusives Section -->
+    <div class="section-dark">
+      <div class="section">
+        <div class="trending-label">Exclusives</div>
+        <div class="cards">
+          <div>
+            <div class="media-card">
+              <div class="card-image">
+                <picture>
+                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Smart analytics dashboard">
+                </picture>
+              </div>
+              <div class="card-content">
+                <div class="card-eyebrow">Analytics</div>
+                <h3>AI-powered analytics reveal hidden content insights</h3>
+                <p>Get deep insights into your content performance with machine learning. Track engagement, optimize for conversions.</p>
+                <a href="/analytics" class="button-cta">Exclusive Chat</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="media-card">
+              <div class="card-image">
+                <picture>
+                  <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Content automation workflow">
+                </picture>
+              </div>
+              <div class="card-content">
+                <div class="card-eyebrow">Automation</div>
+                <h3>Content automation workflows that scale with your team</h3>
+                <p>Streamline your content workflow with intelligent automation. From creation to publication, AI handles repetitive tasks.</p>
+                <a href="/automation" class="button-cta">Watch Now</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="media-card">
+              <div class="card-image">
+                <picture>
+                  <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Team collaboration tools">
+                </picture>
+              </div>
+              <div class="card-content">
+                <div class="card-eyebrow">Collaboration</div>
+                <h3>Real-time collaboration features that keep teams in sync</h3>
+                <p>Enable seamless collaboration across your content teams. Real-time editing, version control, and approval workflows.</p>
+                <a href="/collaboration" class="button-cta">Read Here</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action Section -->
+    <div class="section-trending">
+      <div class="section">
+        <div class="columns">
+          <div>
+            <div>
+              <div class="card-eyebrow">For the Culture</div>
+              <h2>Ready to revolutionize your content strategy?</h2>
+              <p>Join thousands of organizations already using LeapPoint EDS to create better content faster. Start your free trial today and experience the future of content management.</p>
+              <p><a href="/signup" class="button-cta">Start Free Trial</a> <a href="/contact" class="button secondary">Contact Sales</a></p>
+            </div>
+            <div>
+              <blockquote style="background: #2a2a2a; padding: 2rem; border-radius: 8px; border-left: 4px solid #ff6b35;">
+                <p>"LeapPoint EDS has revolutionized our content workflow. The AI features save us hours every week, and the performance improvements are incredible."</p>
+                <cite style="color: #ff6b35; font-weight: 600;">— Sarah Chen, Content Director at TechCorp</cite>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat Block Mount -->
+    <div>
+      <div class="ai-chat"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="/features">AI Assistant</a></li>
+            <li><a href="/universal-editor">Universal Editor</a></li>
+            <li><a href="/analytics">Smart Analytics</a></li>
+            <li><a href="/automation">Content Automation</a></li>
+            <li><a href="/collaboration">Team Collaboration</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="/documentation">Documentation</a></li>
+            <li><a href="/tutorials">Tutorials</a></li>
+            <li><a href="/api">API Reference</a></li>
+            <li><a href="/support">Support Center</a></li>
+            <li><a href="/community">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/about">About LeapPoint</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/news">News & Updates</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/partners">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/security">Security</a></li>
+            <li><a href="/cookies">Cookie Policy</a></li>
+            <li><a href="/compliance">Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="#" class="social-link" title="Twitter">𝕏</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+          <a href="#" class="social-link" title="GitHub">⚡</a>
+          <a href="#" class="social-link" title="YouTube">▶</a>
+        </div>
+        <p>&copy; 2024 LeapPoint EDS. All rights reserved. | Powered by Adobe Experience Manager & AI</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Accordion functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Convert existing FAQ to accordion format
+      const faqSection = document.querySelector('#faq');
+      if (faqSection) {
+        const faqItems = faqSection.querySelectorAll('dt, dd');
+        const faqContainer = document.createElement('div');
+        faqContainer.className = 'faq-accordion';
+        faqContainer.innerHTML = '<h2>Frequently Asked Questions</h2>';
+        
+        for (let i = 0; i < faqItems.length; i += 2) {
+          const question = faqItems[i];
+          const answer = faqItems[i + 1];
+          
+          if (question && answer) {
+            const accordionItem = document.createElement('div');
+            accordionItem.className = 'accordion-item';
+            
+            accordionItem.innerHTML = `
+              <button class="accordion-header">
+                <span>${question.textContent}</span>
+                <span class="accordion-icon">▼</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-content-inner">
+                  ${answer.textContent}
+                </div>
+              </div>
+            `;
+            
+            faqContainer.appendChild(accordionItem);
+          }
+        }
+        
+        // Replace the old FAQ with the new accordion
+        faqSection.innerHTML = '';
+        faqSection.appendChild(faqContainer);
+      }
+      
+      // Add click handlers for accordion
+      document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', function() {
+          const content = this.nextElementSibling;
+          const isActive = this.classList.contains('active');
+          
+          // Close all other accordions
+          document.querySelectorAll('.accordion-header').forEach(h => {
+            h.classList.remove('active');
+            h.nextElementSibling.classList.remove('active');
+          });
+          
+          // Toggle current accordion
+          if (!isActive) {
+            this.classList.add('active');
+            content.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -7,7 +7,12 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\"",
     "lint": "npm run lint:js && npm run lint:css",
-    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix"
+    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix",
+    "ai:alt": "node ai/ai-assist.mjs alt 404.html",
+    "ai:seo": "node ai/ai-assist.mjs seo 404.html",
+    "ai:faq": "node ai/ai-assist.mjs faq 404.html",
+    "serve:out": "node scripts/serve.mjs",
+    "dev": "aem up"
   },
   "repository": {
     "type": "git",
@@ -20,11 +25,18 @@
   },
   "homepage": "https://github.com/adobe/aem-boilerplate#readme",
   "devDependencies": {
+    "@adobe/aem-cli": "^16.11.0",
     "@babel/eslint-parser": "7.28.4",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.32.0",
     "stylelint": "16.24.0",
     "stylelint-config-standard": "39.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "fast-xml-parser": "^5.2.5",
+    "jsdom": "^26.1.0",
+    "openai": "^5.19.1"
   }
 }

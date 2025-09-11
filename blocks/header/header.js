@@ -117,7 +117,37 @@ export default async function decorate(block) {
   block.textContent = '';
   const nav = document.createElement('nav');
   nav.id = 'nav';
-  while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  if (fragment) {
+    while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  } else {
+    // Fallback inline nav if fragment not found (useful in local dev without deployed /nav)
+    const brand = document.createElement('div');
+    brand.className = 'nav-brand default-content-wrapper';
+    brand.innerHTML = '<p><a href="/" title="Home">LEAPPOINT</a></p>';
+
+    const sections = document.createElement('div');
+    sections.className = 'nav-sections default-content-wrapper';
+    sections.innerHTML = `
+      <ul>
+        <li><a href="#shows">Shows</a></li>
+        <li><a href="#watch">Watch</a></li>
+        <li><a href="#listen">Listen</a></li>
+        <li><a href="#social-justice">Social Justice</a></li>
+        <li><a href="#exclusives">Exclusives</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#creators">Creators</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+      </ul>`;
+
+    const tools = document.createElement('div');
+    tools.className = 'nav-tools default-content-wrapper';
+    tools.innerHTML = `
+      <ul>
+        <li><a href="#search" title="Search"><span class="icon"><img src="/icons/search.svg" alt="Search"></span></a></li>
+      </ul>`;
+
+    nav.append(brand, sections, tools);
+  }
 
   const classes = ['brand', 'sections', 'tools'];
   classes.forEach((c, i) => {
